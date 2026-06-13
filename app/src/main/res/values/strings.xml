@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">FileTransfer</string>
+
+    <string name="no_permission">No Permission</string>
+    <string name="title_another_permissions">Grant another permissions.</string>
+    <string name="title_storage_permission">Grant storage access.</string>
+    <string name="canceled">Canceled</string>
+
+    <string name="connected">Connected</string>
+    <string name="disconnected">Disconnected</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="connect">Connect</string>
+    <string name="connecting">Connecting&#8230;</string>
+    <string name="fail">Fail</string>
+    <string name="send">Send</string>
+    <string name="wait">Wait</string>
+    <string name="ping">Ping</string>
+
+    <string name="copied">Copied</string>
+    <string name="start">Start Server</string>
+    <string name="stop">Stop Server</string>
+    <string name="auto_start">Auto start</string>
+    <string name="close">Close</string>
+
+    <string name="server_starting">Server starting&#8230;</string>
+    <string name="server_running_at">Server running at %s</string>
+    <string name="closed_by_machine">Closed by machine!</string>
+</resources>

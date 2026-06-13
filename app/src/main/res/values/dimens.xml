@@ -1,0 +1,26 @@
+<resources>
+    <dimen name="margin">8dp</dimen>
+    <dimen name="margin_2">12dp</dimen>
+    <dimen name="margin_3">16dp</dimen>
+    <dimen name="margin_4">24dp</dimen>
+    <dimen name="margin_5">36dp</dimen>
+    <dimen name="margin_6">42dp</dimen>
+
+    <dimen name="fab_size">56dp</dimen>
+    <dimen name="default_radius">4dp</dimen>
+    <dimen name="elevation">4dp</dimen>
+    <dimen name="menu_width">150dp</dimen>
+    <dimen name="dialog_width">300dp</dimen>
+
+    <dimen name="direction_bigger">82dp</dimen>
+    <dimen name="direction_smaller">64dp</dimen>
+    <dimen name="side_size">72dp</dimen>
+    <dimen name="side_negative_padding">-16dp</dimen>
+    <dimen name="start_bigger">48dp</dimen>
+    <dimen name="start_smaller">42dp</dimen>
+    <dimen name="lr_bigger">120dp</dimen>
+    <dimen name="lr_smaller">64dp</dimen>
+
+    <dimen name="button_padding">24dp</dimen>
+    <dimen name="negative_margin">-24dp</dimen>
+</resources>
