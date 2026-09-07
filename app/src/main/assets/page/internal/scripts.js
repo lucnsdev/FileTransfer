@@ -98,6 +98,10 @@ function handleAction(action) {
 		case 'new_tab':
 			window.open(selectedFile, '_blank');
 			break;
+		case 'download':
+		var path = selectedFile.substring(0, selectedFile.indexOf('=') + 1) + "download" + selectedFile.substring(selectedFile.indexOf('&'));
+			window.open(path, '_blank');
+			break;
 		case 'delete':
 			onDeleteClick(null, selectedFile.substring(selectedFile.lastIndexOf('/') + 1));
 			break;

@@ -360,3 +360,14 @@ button:disabled {
 .menu_item_red:hover {
   background-color: #484848;
 }
+
+.menu_item_accent {
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #2da69a;
+}
+
+.menu_item_accent:hover {
+  background-color: #484848;
+}

@@ -278,7 +278,14 @@ public class Server {
                             writeEmpty();
                             return;
                         }
-                        sendFile(new File(Environment.getExternalStorageDirectory(), filters.get("path")));
+                        sendFile(new File(Environment.getExternalStorageDirectory(), filters.get("path")), false);
+                        break;
+                    case "download":
+                        if (!filters.containsKey("path")) {
+                            writeEmpty();
+                            return;
+                        }
+                        sendFile(new File(Environment.getExternalStorageDirectory(), filters.get("path")), true);
                         break;
                     case "list":
                         if (!filters.containsKey("path")) {
@@ -657,14 +664,14 @@ public class Server {
             return page.toString();
         }
 
-        private String getPage(String relativePath) {
+        private String getPage(String relativePath, boolean download) {
             open();
             File f2;
             if (relativePath.isEmpty()) f2 = Environment.getExternalStorageDirectory();
             else f2 = new File(Environment.getExternalStorageDirectory(), relativePath);
             if (!f2.exists()) return close();
             if (f2.isFile()) {
-                sendFile(f2);
+                sendFile(f2, download);
             } else {
                 File[] f = f2.listFiles();
                 if (f != null) {
@@ -762,8 +769,10 @@ public class Server {
             }
         }
 
-        private void sendFile(File file) {
-            String header = "HTTP/1.1 200 OK\nServer: FileTransfer/1.0\nContent-Length: " + file.length() + "\nContent-Disposition: attachment; filename=\"" + file.getName() + "\"\nContent-Type: " + URLConnection.guessContentTypeFromName(file.getName()) + "; charset=utf-8\nConnection: close\n\n";
+        private void sendFile(File file, boolean download) {
+            String header;
+            if (download) header = "HTTP/1.1 200 OK\nServer: FileTransfer/1.0\nContent-Length: " + file.length() + "\nContent-Disposition: form-data; filename=\"" + file.getName() + "\"\nContent-Type: " + URLConnection.guessContentTypeFromName(file.getName()) + "; charset=utf-8\nConnection: close\n\n";
+            else header = "HTTP/1.1 200 OK\nServer: FileTransfer/1.0\nContent-Length: " + file.length() + "\nContent-Disposition: inline; filename=\"" + file.getName() + "\"\nContent-Type: " + URLConnection.guessContentTypeFromName(file.getName()) + "; charset=utf-8\nConnection: close\n\n";;
             try {
                 BufferedInputStream inputStream = new BufferedInputStream(Files.newInputStream(file.toPath()));
                 BufferedOutputStream outputStream = new BufferedOutputStream(socket.getOutputStream());
@@ -775,11 +784,10 @@ public class Server {
                 outputStream.close();
             } catch (IOException e) {
                 e.printStackTrace();
-            }
-        }
+            }        }
 
         private void writePage(String relativePath) {
-            String page = getPage(relativePath);
+            String page = getPage(relativePath, false);
             String header = "HTTP/1.1 200 OK\nServer: FileTransfer/1.0\nContent-Length: " + page.length() + "\nConnection: close\nContent-Type: text/html; charset=utf-8\n\n";
 
             try {
