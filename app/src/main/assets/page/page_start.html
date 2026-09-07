@@ -1,40 +1,45 @@
 <!DOCTYPE html>
 <html>
 	<head>
+		<link rel="icon" type="image/png" href="images/icon_folder.png">
 		<meta http-equiv="content-type" content="text/html; charset=UTF-8">
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
         <title>FileTransfer</title>
-        <link rel="stylesheet" href="/content?action=style&name=interface.css">
 		<script src="/content?action=script&name=scripts.js"></script>
+		<link rel="stylesheet" href="/content?action=style&name=styles.css">
     </head>
-	<body>
-	<div class="div_root" id="div_root">
-		<dialog id="custom_dialog">
-			<div class="dialog_box">
-				<span class="span_title_dialog" id="span_title_dialog">This is the content of the dialog.</span>
-				<div class="div_dialog_root_buttons">
-					<div class="div_dialog_buttons">
-						<button id="negative_button" class="button margin_right_8" type="button">Cancelar</button>
-						<button id="positive_button" class="button_positive" type="button">Deletar</button>
-					</div>
-				</div>
-			</div>
-		</dialog>
+		<body>
+            <div class="div_root" id="div_root">
+                <dialog id="custom_dialog">
+                    <div class="dialog_box">
+                        <span class="span_title_dialog" id="span_title_dialog">This is the content of the dialog.</span>
+                        <div class="div_dialog_root_buttons">
+                            <div class="div_dialog_buttons">
+                                <button id="negative_button" class="button margin_right_8" type="button">Cancelar</button>
+                                <button id="positive_button" class="button_positive" type="button">Deletar</button>
+                            </div>
+                        </div>
+                    </div>
+                </dialog>
 
-		<div class="div_root_secondary">
-			<div class="div_title center_vertically">
-				<div id="progress_bar" class="progress_bar"></div>
-				<div class="div_title_spans center_vertically">
-					<span class="span_title">FileTransfer</span>
-					<span class="span_clipboard" id="span_clipboard" onclick="getClipboard();">Clipboard</span>
-				</div>
-			</div>
-			<div class="div_buttons center_vertically">
-				<button class="button" type="button" id="button_back">Back</button>
-				<span id="span_file_title">Arraste arquivos e solte abaixo, para enviar.</span>
-				<button class="button" type="button" id="button_close">Close</button>
-			</div>
+                <div id="context_menu" class="context_menu">
+                    <div class="menu_item" onclick="handleAction('new_tab')">Abrir em nova aba</div>
+                    <div class="menu_item_red" onclick="handleAction('delete')">Deletar</div>
+                </div>
 
-			<div class="div_content" id="div_content">
-				
+                <div class="div_root_secondary">
+                    <div class="div_title center_vertically">
+                        <div id="progress_bar" class="progress_bar"></div>
+                        <div class="div_title_spans center_vertically">
+                            <span class="span_title">FileTransfer</span>
+                            <span class="span_clipboard" id="span_clipboard" onclick="getClipboard();">Clipboard</span>
+                        </div>
+                    </div>
+                    <div class="div_buttons center_vertically">
+                        <button class="button" type="button" id="button_back">Back</button>
+                        <span id="span_file_title">Arraste arquivos e solte abaixo, para enviar.</span>
+                        <button class="button" type="button" id="button_close">Close</button>
+                    </div>
+
+                    <div class="div_content" id="div_content">

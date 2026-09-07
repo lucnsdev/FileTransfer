@@ -628,7 +628,7 @@ public class Server {
         public void add(String name, String path, String icon, String length, String extension, boolean isFile) {
             //String code = "<a href=\"" + path + "\"><div class=\"div_item_root\" id=\"item\">\n";
             String hidden = path.equals("@InternalStorage") ? "hidden" : "";
-            String code = "<div class=\"div_item_root\" id=\"item\" onClick=\"redirectTo('" + path + "')\">\n";
+            String code = "<div class=\"div_item_root\" id=\"item\" onClick=\"redirectTo('" + path + "')\" oncontextmenu=\"onRightClick(event, '" + path + "')\">\n";
             code += "<div class=\"div_item_secondary\">\n";
             code += "<div class=\"div_item_delete\" id=\"item_delete\" onClick=\"onDeleteClick(event, '" + name + "')\">\n";
             code += "<img src=\"/content?action=icons&name=icon_delete.png\" " + hidden + ">\n";
@@ -715,49 +715,6 @@ public class Server {
             return close();
         }
 
-        private String getSrc(String name) {
-            String extension;
-            if (name.contains("."))
-                extension = name.substring(name.lastIndexOf(".") + 1).toLowerCase();
-            else return "@images/icon_file.png";
-            switch (extension) {
-                case "png":
-                case "jpg":
-                case "jpeg":
-                case "btp":
-                case "gif":
-                case "webp":
-                    //return "@images/icon_image.png";
-                case "mpeg4":
-                case "mp4":
-                case "3gp":
-                case "wmv":
-                case "avi":
-                case "mkv":
-                case "flv":
-                case "mov":
-                case "webm":
-                    return "@images/icon_video.png";
-                case "mpeg3":
-                case "mp3":
-                case "wav":
-                case "aac":
-                case "ogg":
-                    return "@images/icon_audio.png";
-                case "pdf":
-                    return "@images/icon_pdf.png";
-                case "rar":
-                case "zip":
-                case "gzip":
-                case "tar":
-                    return "@images/icon_rar.png";
-                case "apk":
-                    return "@images/icon_apk.png";
-                default:
-                    return "@images/icon_file.png";
-            }
-        }
-
         private String getFileLength(long size) {
             DecimalFormat df = new DecimalFormat("0.0");
 
@@ -806,7 +763,7 @@ public class Server {
         }
 
         private void sendFile(File file) {
-            String header = "HTTP/1.1 200 OK\nServer: FileTransfer/1.0\nContent-Length: " + file.length() + "\nConnection: close\nContent-Type: " + URLConnection.guessContentTypeFromName(file.getName()) + "; charset=utf-8\n\n";
+            String header = "HTTP/1.1 200 OK\nServer: FileTransfer/1.0\nContent-Length: " + file.length() + "\nContent-Disposition: attachment; filename=\"" + file.getName() + "\"\nContent-Type: " + URLConnection.guessContentTypeFromName(file.getName()) + "; charset=utf-8\nConnection: close\n\n";
             try {
                 BufferedInputStream inputStream = new BufferedInputStream(Files.newInputStream(file.toPath()));
                 BufferedOutputStream outputStream = new BufferedOutputStream(socket.getOutputStream());

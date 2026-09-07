@@ -5,6 +5,7 @@ var closed = false;
 var filesToSend = 0;
 var sent = 0;
 var lastDrop = 0;
+var selectedFile = '';
 
 window.onload = function () {
     var path = window.location.pathname;
@@ -23,7 +24,12 @@ window.onload = function () {
     spanClipboard.addEventListener("click", function () {
         copyClipboard();
     });
-    //spanClipboard.style.visibility = path == "" ? "hidden" : "visible";
+    document.addEventListener("click", function (e) {
+        const contextMenu = document.getElementById("context_menu");
+        if (contextMenu && !contextMenu.contains(e.target)) {
+            contextMenu.style.display = "none";
+        }
+    });
     document.getElementById("button_close").addEventListener("click", function () {
         closed = true;
         document.getElementById('span_file_title').textContent = "Closing...";
@@ -41,6 +47,7 @@ window.onload = function () {
     document.addEventListener('keydown', function(event) {
         if (event.key === 'Escape') {
             document.getElementById('span_file_title').textContent = "Arraste arquivos e solte abaixo, para enviar.";
+            document.getElementById("context_menu").style.display = "none";
         }
     });
     var divRoot = document.getElementById('div_root');
@@ -73,17 +80,44 @@ window.onload = function () {
         }
     });
 
+	/*
     setTimeout(function() {
         if (!closed) getClipboard();
     }, 5000);
+	*/
 }
 
 function redirectTo(path) {
     window.location.href = path;
 }
 
+function handleAction(action) {
+    document.getElementById("context_menu").style.display = "none";
+	console.log("action: " + action);
+	switch (action) {
+		case 'new_tab':
+			window.open(selectedFile, '_blank');
+			break;
+		case 'delete':
+			onDeleteClick(null, selectedFile.substring(selectedFile.lastIndexOf('/') + 1));
+			break;
+	}
+}
+
+function onRightClick(e, filePath) {
+    e.preventDefault();
+    e.stopPropagation();
+	selectedFile = filePath;
+    const posX = e.clientX;
+    const posY = e.clientY;
+    const contextMenu = document.getElementById("context_menu");
+    contextMenu.style.display = "block";
+    contextMenu.style.left = posX + "px";
+    contextMenu.style.top = posY + "px";
+}
+
 function onDeleteClick(e, fileName) {
-    e.stopImmediatePropagation();
+    if (e != null) e.stopImmediatePropagation();
 
     var path = window.location.pathname + window.location.search;
 
